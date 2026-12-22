@@ -41,6 +41,10 @@ The [interactive guide](The-unseen-wave.html) lets you change all 945 schedules,
 | What has been formally checked? | [Lean theorem map](PROOFS.md), [reproduction instructions](REPRODUCE.md) and [synthetic reconstruction data](results/reconstruction.csv). |
 | Is the mathematics new? | [Literature review and open priority questions](LITERATURE.md). |
 
+## A follow-up question
+
+What happens if each sensor has its own sampling budget? In [Which sensors have to be fast?](https://github.com/mmokshadevi/sensor-rates) we investigate a question posed in 2001 about which combinations of sampling rates can be approached. Its interactive puzzle shows two systems with identical rate limits and completely different three-tick schedules.
+
 ## Where the question came from
 
 [@mmokshadevi](https://github.com/mmokshadevi) noticed how few configurations in the [RD11E paper](https://arxiv.org/html/2610.38236v1) have a full curvature matrix compared with the number that have energy or force readings. That observation prompted a mathematical question about missing measurements. The proofs, formalization, searches and illustrations were developed with Astra in Codex. A second Codex conversation contributed a critique and a directional-derivative construction.
