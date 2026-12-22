@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven sites, twenty-two readings | An interactive field guide</title>
+<meta name="description" content="An interactive investigation of hidden waves, sparse curvature measurements and two ways to recover a three-dimensional field from seven labels.">
+<meta name="color-scheme" content="light dark"><style>*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fbf9f4;--panel:#fffefa;--ink:#172e35;--muted:#4e6266;--hair:#d1dbd6;--teal:#08695f;--red:#983e27;--wash:#e4f2eb;--warm:#f6e8df;--lav:#675784;--sans:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;--serif:Georgia,Cambria,serif}
+@media(prefers-color-scheme:dark){:root{--paper:#101b1f;--panel:#17272d;--ink:#e7f2ef;--muted:#b7cdcb;--hair:#436061;--teal:#83dfc8;--red:#ffab87;--wash:#1d3b39;--warm:#492f26;--lav:#c9b5fa}}
+body{margin:0;color:var(--ink);background:var(--paper);font:17.5px/1.65 var(--sans)}
+main{max-width:784px;margin:auto}html{scroll-padding-top:18px}
+.wrap{max-width:1050px;margin:auto;padding:0 40px}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;background:var(--panel);top:-5em;left:1em;padding:8px}.skip:focus{top:1em}
+button,input,select{font:inherit;color:inherit;accent-color:var(--teal)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header,footer,.brand,.links a,figcaption,.row,.rangeEnds,.tabs,nav,.legend,.legend span,.fields{display:flex;align-items:center;gap:12px}
+header,footer,.links a,figcaption,.row,.rangeEnds{justify-content:space-between}
+header,footer{padding:18px 0;color:var(--muted);font-size:.88em;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+footer{padding:27px 0 42px;border:0;border-top:1px solid var(--hair)}
+.brand{font-weight:650;color:var(--ink)}.brand b{color:var(--red);font-size:30px;line-height:1.2}
+.opening{padding-top:55px}
+.eyebrow{font-size:.72em;letter-spacing:.13em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.45vw,4.76rem);line-height:1.03;letter-spacing:-.045em;margin:.27em 0 .4em}
+h1 em,.proofline em{color:var(--teal)}.intro{font:1.48em/1.37 var(--serif);color:var(--muted);margin:1em 0}
+h2{font-size:clamp(2.05rem,4.1vw,3rem);margin:.28em 0 .55em}h3{font-size:1.68em;margin:1.22em 0 .55em}
+section{padding:48px 0 22px;margin-top:24px;border-top:1px solid var(--hair)}
+p{margin:.86em 0}b{font-weight:650}.math,.formula,.maskFormula{font-family:Cambria,var(--serif);font-size:1.12em}
+nav, .tabs,.legend,.fields{flex-wrap:wrap}
+nav{margin:1.9em 0 2.3em;gap:10px 24px;font-size:.88em;font-weight:600}
+figure{background:var(--panel);padding:clamp(14px,3vw,28px);margin:1.42em 0;border:1px solid var(--hair);border-radius:16px;box-shadow:0 8px 27px color-mix(in srgb,var(--ink) 3%,transparent)}
+figcaption{font-size:1.12em;font-weight:660;flex-wrap:wrap;gap:4px 12px;line-height:1.4;margin-bottom:1em}
+figcaption>span{font-size:.74em;font-weight:450;color:var(--muted)}
+.tabs{gap:7px;margin:.7em 0}
+button,select{background:var(--panel);border:1px solid var(--hair);padding:.55em .95em;border-radius:20px;cursor:pointer;font-size:.89em;font-weight:600;line-height:1.36;min-height:40px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:var(--panel);background:var(--teal);border-color:var(--teal)}
+canvas{display:block;width:100%;margin:auto}
+#surface{height:clamp(225px,39vw,355px)}
+.legend{justify-content:center;gap:4px 18px;font-size:.79em;color:var(--muted)}
+.legend span{gap:6px;white-space:nowrap}.legend i{border-radius:50%;width:11px;height:11px;display:inline-block}
+.ring{background:var(--panel);border:2px solid var(--teal)}.probe{background:var(--red)}.mute{background:var(--hair);transform:scale(.6)}
+input[type=range]{width:100%;margin:1em 0 .2em;cursor:pointer}.row{font-size:.92em;margin-top:1em}
+output,dd,.budget b,.bar b{font-variant-numeric:tabular-nums;font-weight:650;color:var(--teal)}
+.rangeEnds,.aside,.sources,small{font-size:.815em;color:var(--muted);line-height:1.53}
+small{display:block}.rangeEnds{gap:4px}
+#readings{display:grid;grid-template-columns:repeat(3,1fr);margin:1.35em 0 .8em;border-block:1px solid var(--hair);padding:.88em 0;gap:5px;text-align:center}
+#readings div{font-size:.84em;color:var(--muted);line-height:1.38}
+#readings output{display:block;font-size:1.55em;margin-top:6px}
+.explain{font-size:.95em;color:var(--ink);line-height:1.5;margin:1em 0 .65em}
+.fields{margin:1em 0;gap:13px 15px}
+.fields label{min-width:0;flex:1 1 200px;display:grid;gap:6px;font-size:.84em;font-weight:620;color:var(--muted)}
+select{font-size:16px;background:var(--paper);border-radius:9px;color:var(--ink);font-weight:480;min-width:0;max-width:100%}
+.gridWrap{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(20px,4.4vw,47px);align-items:center;margin:1.5em 0}
+.gridAxis small{text-align:center;margin-top:10px;font-size:.76em}
+.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cells button{padding:0;min-height:0;border:0;aspect-ratio:1;border-radius:8px;font-size:1em;position:relative;font-variant-numeric:tabular-nums}
+.cells button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:1.4px}
+.cells .e,.e{color:var(--muted);background:var(--paper);box-shadow:inset 0 0 0 1px var(--hair)}
+.cells .g,.g{color:var(--teal);background:var(--wash)}
+.cells .h,.h{color:var(--red);background:var(--warm)}
+.cells .h:before,.cells .g:before{content:"";position:absolute;left:50%;bottom:8%;transform:translateX(-50%);border-radius:100%;width:4px;height:4px;background:currentColor}
+.cells .h:before{box-shadow:6px 0 0 currentColor,-6px 0 0 currentColor}
+.cells button.e[aria-pressed=true]{background:var(--paper);color:var(--muted)}
+.cells button.g[aria-pressed=true]{background:var(--wash);color:var(--teal)}
+.cells button.h[aria-pressed=true]{background:var(--warm);color:var(--red)}
+.sensors{display:grid;gap:18px;padding:0;list-style:none;margin:0}
+.sensors li{display:flex;align-items:center;gap:13px;font-size:.94em;line-height:1.4}.sensors i{font-weight:700;font-style:normal;text-align:center;line-height:38px;min-width:38px;border-radius:9px}
+.sensors span{display:block;font-size:.89em;color:var(--muted)}.budget{border-top:1px solid var(--hair);margin-top:22px;padding-top:16px}
+.budget b{font:2.15em/1.2 var(--serif)}.budget small{margin-top:3px}
+#cellInfo{border-radius:8px;background:var(--paper);padding:.8em 1em;margin-bottom:1.5em}
+summary{font-weight:640;color:var(--teal);cursor:pointer}details{font-size:.93em;border-top:1px solid var(--hair);padding-top:1em}
+.fold{border-bottom:1px solid var(--hair);padding-bottom:1em}
+.bar{display:grid;grid-template-columns:2em minmax(0,1fr) 4em;align-items:center;gap:9px;margin:.35em 0}.bar>b{text-align:right}
+.track{background:var(--paper);height:12px;border-radius:6px;overflow:hidden}.track>div{height:100%;background:var(--teal);border-radius:6px}
+.proofline{margin:1.12em 0;padding:.85em 1.12em;background:var(--wash);border-left:3px solid var(--teal);font:1.24em/1.49 var(--serif)}
+.formula{padding:13px 0;text-align:center;background:var(--panel);border-block:1px solid var(--hair);font-size:1.26em}
+.maskFormula{margin:1.2em 0 .5em;color:var(--teal);text-align:center}
+#trap{max-width:470px;aspect-ratio:1;margin-bottom:.6em}
+.noiseLayout{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+#circle{aspect-ratio:1;max-width:338px}
+.signal{width:fit-content;color:var(--teal);font-weight:650;font-size:.95em;border-bottom:2px solid currentColor;padding-bottom:3px}
+.noiseValues dt{color:var(--muted);font-size:.85em}.noiseValues dd{font:1.65em/1.35 var(--serif);margin:0 0 .35em;font-variant-numeric:tabular-nums}
+.noiseValues{margin:1em 0}
+.signal.bad{color:var(--red)}
+.scroller{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.95em}th,td{padding:10px 6px;text-align:left;border-bottom:1px solid var(--hair)}th{font-size:.87em;color:var(--muted)}
+.links{margin:1.62em 0;border-top:1px solid var(--hair)}
+.links a{border-bottom:1px solid var(--hair);padding:.78em 0;flex-wrap:wrap;font-weight:600}
+.links span{font-size:.82em;font-weight:400;color:var(--muted)}
+.sources,.aside{font-size:.9em}
+.geom,.scales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:22px;margin-top:1.5em}
+#matrix{aspect-ratio:1;max-width:290px}
+.keys{display:grid;gap:6px;color:var(--muted);font-size:.87em;margin-bottom:.75em}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px}.greysq{background:var(--hair)}.tealsq{background:var(--teal)}.redsquare{background:var(--red)}
+.large{font:2.8em/1.26 var(--serif);color:var(--red);font-variant-numeric:tabular-nums}#dimText{font-size:.94em;margin-top:.32em}
+#contact{height:clamp(185px,30vw,260px)}
+.legend i.path1,.legend i.path2{border-radius:0;width:17px;height:0;border-bottom:3px dashed var(--muted)}.legend i.path2{border-bottom:3px solid var(--teal)}
+.scales{border-block:1px solid var(--hair);padding:1em 0;align-items:stretch;color:var(--muted);gap:4px;text-align:center;font-size:.86em}
+.scales div{display:flex;flex-direction:column;justify-content:space-between}
+.scales output{font-size:1.7em;margin-top:.35em}
+@media(max-width:670px){
+ .geom{grid-template-columns:1fr;margin-top:1em;gap:6px}#matrix{max-width:224px}
+ .scales{font-size:.8em}.scales output{font-size:1.42em}.large{font-size:2.2em}
+
+ .wrap{padding:0 17px}body{font-size:16.5px}header{font-size:.81em;gap:4px 9px;padding:12px 0}
+ .brand{gap:8px}.brand b{font-size:24px}.opening{padding-top:29px}h1{font-size:clamp(2.28rem,9vw,3.8rem)}.intro{font-size:1.24em}
+ h2{font-size:1.99em}h3{font-size:1.53em}section{padding-top:30px;margin-top:18px}
+ .gridWrap{grid-template-columns:1fr;gap:1em}.cells{max-width:386px;margin:auto;gap:6px}.cells button{min-height:0;border-radius:6px}
+ .sensors{grid-template-columns:repeat(3,1fr);gap:5px}.sensors li{display:block;text-align:center;font-size:.81em}
+ .sensors i{display:none}.sensors span{margin-top:3px}.budget{text-align:center;padding-top:9px;margin-top:13px}.budget b{font-size:1.75em}
+ #readings{padding:.75em 0}#readings div{display:flex;flex-direction:column;justify-content:space-between;font-size:.78em}
+ .noiseLayout{grid-template-columns:1fr;gap:4px}.signal{margin:auto}.noiseValues{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px 12px}
+ .noiseValues dd{text-align:right;margin:0;font-size:1.28em}
+ button{padding:.58em .76em;min-height:44px}
+ #surface{height:245px}#circle{max-width:290px}
+ .legend{gap:5px 13px}.rangeEnds{font-size:.76em}.fields label{flex:1 1 134px}
+ table{font-size:.87em;min-width:350px}.links a{gap:4px}
+}
+@media(max-width:360px){.cells{gap:5px}.cells .h:before,.cells .g:before{width:3px;height:3px}.cells button{font-size:.9em}.tabs{gap:6px}.tabs button{font-size:.8em}#surface{height:210px}}
+@media print{body{font-size:10pt;background:white;color:black}.wrap{padding:0}figure,section{break-inside:avoid}h2,h3{break-after:avoid}.tabs button[aria-pressed=false],input,.rangeEnds,nav,footer{display:none}figure,.cells,canvas{print-color-adjust:exact}a{text-decoration:none}header{padding:0 0 1em}}
+
+.arrange{display:grid;grid-template-columns:1.55fr repeat(3,1fr);gap:10px;margin:1.5rem 0 1.3rem}
+.arrange label{font-size:.84em;font-weight:600;min-width:0}
+.arrange select{display:block;width:100%;margin-top:.4em;font-size:1em;padding:.6em .7em;border-radius:8px;font-variant-numeric:tabular-nums}
+#schedule{width:100%;min-width:0;table-layout:fixed;border-spacing:4px;border-collapse:separate;overflow:visible;margin:1.2em 0;line-height:1.25;font-size:.95em}
+#schedule th,#schedule td{background:none;text-align:center;padding:8px 0;border:none;font-size:inherit;color:var(--ink);font-weight:550}
+#schedule th:first-child{width:21%;text-align:left;color:var(--muted);font-size:.88em}
+#schedule td{background:var(--paper);color:var(--muted);border-radius:5px;font-weight:600}
+#schedule td.record{background:var(--wash);color:var(--teal)}
+#schedule td.mixed{background:var(--warm);color:var(--red)}
+#schedule tr{background:none}
+#schedule th.middle{background:var(--ink);color:var(--panel);border-radius:5px}
+.outcome{background:var(--wash);color:var(--ink);padding:16px 18px;font-size:.92em;line-height:1.5;border-radius:10px;margin:1em 0}
+.outcome p{margin:.46em 0 0}.outcome.bad{background:var(--warm)}
+.verdict{display:flex;align-items:baseline;gap:.2em 1em;justify-content:space-between;font-weight:700;color:var(--teal);flex-wrap:wrap}
+.bad .verdict{color:var(--red)}
+#recover{font-size:1.17em}#spent{font-size:.94em}
+@media(max-width:550px){.arrange{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.arrange label:first-child{grid-column:span 3}#schedule{border-spacing:2px;font-size:.86em}#schedule th:first-child{width:25%}.outcome{padding:12px}.arrange label{font-size:.79em}}
+</style></head>
+<body>
+<a href="#field" class="skip">Skip to the first experiment</a>
+<div class="wrap">
+<header><div class="brand"><b aria-hidden="true">✳</b><span>Seven Sites · Sampling theory</span></div><div>22 December 2026</div></header>
+<main>
+<div class="opening"><div class="eyebrow">An interactive field guide</div>
+<h1>Seven sites,<br><em>twenty-two readings</em></h1>
+<p class="intro">How much of a landscape can we remember if the expensive part is measuring how it bends?</p>
+<p>Imagine a sensor at every point of a cubic grid. At each point, height costs one number, slope costs three, and curvature costs six. For every seven sites that comes to 70 numbers. Under a precise limit on how rapidly the field varies, <b>22 suffice</b>. With just 21 repeated linear readings per seven sites, some nonzero field is always invisible.</p>
+<p>The question came from a striking imbalance in a public dataset. The <a href="https://arxiv.org/html/2610.38236v1">RD11E paper</a> reports about 130 million geometries with energy, 124 million with force and just under five million with curvature matrices. What could be recovered if curvature readings were scarce?</p>
+<nav aria-label="Sections"><a href="#field">1 · The hidden wave</a><a href="#mini">2 · 22 readings</a><a href="#seven">3 · 25 readings</a><a href="#miss">4 · A trap</a><a href="#noise">5 · Noise</a><a href="#paths">6 · Curving paths</a><a href="#proof">7 · The proof</a></nav>
+</div>
+
+<section id="field"><div class="eyebrow">01 &nbsp; / &nbsp; A counterexample</div>
+<h2>A mountain that looks flat</h2>
+<p>Compare a flat field with the wave <span class="math">sin(πx) sin(πy) sin(πz)</span>. At every point with integer coordinates, each sine is zero. Differentiate once or twice and at least one zero factor remains. A flat field and this wave therefore give exactly the same heights, slopes and curvatures on the entire grid.</p>
+<figure>
+<figcaption>Inside one cube <span>A diagonal slice where x = z</span></figcaption>
+<div class="tabs" id="waveButtons"><button value="1" aria-pressed="true">Mountain</button><button value="0" aria-pressed="false">Flat field</button><button value="-1" aria-pressed="false">Valley</button></div>
+<canvas id="surface" role="img" aria-label="A diagonal section of the field through the cube’s center. The corners always report zero."></canvas>
+<div class="legend"><span><i class="ring"></i>Grid corner</span><span><i class="probe"></i>Point on the body diagonal</span></div>
+<div class="row"><label for="where">Position along the diagonal</label><output id="whereAt" for="where">0.50</output></div>
+<input type="range" min="0" max="1" value=".5" step=".01" id="where">
+<div class="rangeEnds"><span>Corner (0, 0, 0)</span><span>Corner (1, 1, 1)</span></div>
+<div id="readings"><div>Height<output id="height">1</output></div><div>Slope magnitude<output id="slope">0</output></div><div>Curvature magnitude<output id="curve">17.095</output></div></div>
+<p class="explain" id="waveNote" aria-live="polite"></p>
+<small>The surface is the graph of the energy over a two-dimensional slice. The two magnitudes use the full three-dimensional gradient and Hessian, with the Euclidean and Frobenius norms respectively.</small>
+</figure>
+<h3>Here is the boundary</h3>
+<p>Measure frequency in cycles per grid step. A single wave can travel diagonally, so we count the length of its three-component frequency vector. The hidden wave consists of eight waves with coordinates ±½. Each has length <b>√3/2 ≈ 0.866025</b>.</p>
+<p>Both rules below concern finite sums of waves, or square-integrable spectra, strictly <em>inside</em> that frequency ball. Allow the example on its boundary and even recording everything at every vertex is insufficient. Real molecular energies need not obey either the grid assumption or the frequency limit.</p></section>
+
+<section id="mini"><div class="eyebrow">02 &nbsp; / &nbsp; Which readings can we skip?</div>
+<h2>Try all 945 schedules</h2>
+<p>Add the three coordinates of a grid point. Its label is the remainder on dividing by seven. A point at (2, 1, 1) has label 4. Every step to the right, forward or up advances the label by one.</p>
+<p>Keep all seven heights. Choose three labels for the full gradient. At two of those three, measure how the <em>x</em> slope changes as you move along <em>y</em>. That is the <b>xy</b> entry of the curvature matrix. Do the same for <b>xz</b> and <b>yz</b>. Each choice skips exactly one of the three slope labels.</p>
+<figure id="placement">
+<figcaption>Same budget, different outcomes <span>7 heights + 9 slopes + 6 mixed readings</span></figcaption>
+<div id="preset22" class="tabs" role="group" aria-label="Example schedules">
+<button type="button" value="014000" aria-pressed="true">Simple rule</button>
+<button type="button" value="014001" aria-pressed="false">Least amplification</button>
+<button type="button" value="012002" aria-pressed="false">Fragile</button>
+<button type="button" value="014444" aria-pressed="false">Loses information</button>
+</div>
+<div class="arrange">
+<label>Gradient labels<select id="trio"></select></label>
+<label>Skip xy at<select id="omit0"></select></label>
+<label>Skip xz at<select id="omit1"></select></label>
+<label>Skip yz at<select id="omit2"></select></label>
+</div>
+<table id="schedule" aria-label="Readings per label"><thead><tr><th scope="col">Label</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody id="scheduleBody"></tbody></table>
+<div id="outcome" class="outcome" aria-live="polite">
+<div class="verdict"><span id="recover"></span><span id="spent"></span></div>
+<p id="progression"></p><p id="amplify"></p>
+</div>
+<small>Each colored cell shows how many numbers to take at that label. Gain measures the worst amplification of normalized measurement errors. Smaller is better. The verdict uses the proved classification, so changing a label is instantaneous.</small>
+</figure>
+<h3>Why moving a single reading matters</h3>
+<p>Think of seven places on a clock. If the three slope labels form an arithmetic progression, one of them sits the same number of steps from the other two in opposite directions. <b>Measure all three mixed entries at that middle label.</b> Otherwise, every placement works. This test passes 546 of the 945 schedules.</p>
+<p>On the simple rule the slope labels are 0, 1 and 4. The middle label is 4. Move the yz reading from 1 to 0 and the worst gain drops from about 35.480 to 35.475. Pick the fragile preset to see a change big enough to matter in practice.</p>
+<div class="proofline">Could 21 readings ever be enough? <em>No.</em> For every period lattice with seven labels, at least 22 distinct waves can give the same phase under every period shift. Twenty-one linear readings leave at least one combination invisible.</div>
+<p>That last statement concerns the full frequency class. Prescribing a small finite grid of possible frequencies can remove some of the troublesome combinations.</p>
+</section>
+
+<section id="seven"><div class="eyebrow">03 &nbsp; / &nbsp; When a Hessian comes as a package</div>
+<h2>Let the squares choose the slopes</h2>
+<p>Suppose the instrument gives all six curvature entries together, and a full gradient at every curvature site. With these rules the minimum rises to <b>25 readings per seven sites</b>. This time the labels change.</p>
+<p>Label a site by the remainder when <span class="math">x + 2y + 3z</span> is divided by seven. The label is one of 0 through 6. Record every height. Record the slope at labels <b>0, 1, 2 and 4</b>. Record all six curvature entries only at label <b>0</b>.</p>
+<figure>
+<figcaption>The seven labels <span>Pick a grid point to inspect it</span></figcaption>
+<div class="fields"><label>Horizontal layer, z<select id="layer"></select></label><label>Keep these four slopes<select id="slopeChoice"></select></label></div>
+<div class="gridWrap"><div class="gridAxis"><div id="cells" class="cells" role="group" aria-label="49 labelled sites in the current slice"></div><small>x increases to the right · y increases upward</small></div>
+<div class="gridInfo"><ul class="sensors">
+<li><i class="e">E</i><div><b>Height</b><span>7 sites × 1</span></div></li>
+<li><i class="g">G</i><div><b>Also slope</b><span>4 sites × 3</span></div></li>
+<li><i class="h">H</i><div><b>Also curvature</b><span>1 site × 6</span></div></li></ul>
+<div class="budget"><b>25 / 70</b><small>Scalar readings per repeat</small></div></div></div>
+<p id="cellInfo" class="explain" aria-live="polite"></p>
+<details open><summary>Try a different choice of four labels</summary>
+<p>With the Hessian site fixed at zero there are 20 possible choices that include it. They all give exact answers with perfect data. Their sensitivity to errors differs.</p>
+<div id="bars"></div>
+<p class="explain" id="slopeReport" aria-live="polite"></p>
+<small>These are the inverse gains of the three centered five-column slope systems. Shorter is better. They describe this stage of reconstruction only. All 20 choices are available above.</small></details>
+</figure>
+<p>Why squares? Square the numbers 0 through 6 and take the remainders. You get 0, 1, 4, 2, 2, 4, 1. Keeping the four distinct results balances the three axes. Reflecting the pattern works equally well.</p>
+<h3>The trick that makes 25 enough</h3>
+<p>The grid can confuse several different waves with one another. Inside our frequency ball, each direction has at most five consecutive possibilities to separate. We can encode the unresolved part as a polynomial of degree at most four.</p>
+<div class="proofline">Four measured slopes give four roots. A diagonal entry of the Hessian makes one of those roots count twice. <em>Five roots force a degree-four polynomial to vanish.</em></div>
+<p>That is the test for uniqueness. Two landscapes that produce the same data must agree on every slope. The three remaining, mixed entries of the Hessian then tell apart the last possible ambiguities. There is also a set of 25 distinct waves that the repeating grid puts in a single group. On this lattice you need all 25 equations for the full range of frequencies. On a repeating cube only seven steps wide, there are fewer possible waves, and 22 equations suffice. Every compatible larger cube needs 25 on this lattice.</p>
+</section>
+
+<section id="miss"><div class="eyebrow">04 &nbsp; / &nbsp; More measurements can still miss a wave</div>
+<h2>One in six loses to one in seven</h2>
+<p>For the next two demonstrations, give yourself <b>all heights and all gradients</b>. Only the location of the Hessian measurements changes. This second wave lies strictly inside the permitted ball.</p>
+<p class="formula">sin(πx) sin(πz) sin(π(x + y)/3)</p>
+<p>All its grid heights and slopes vanish. One measurement can reveal it. The mixed xz derivative tells you whether a change along x changes the slope along z. Here it vanishes precisely when x + y is a multiple of three.</p>
+<figure>
+<figcaption>A search for the hidden wave <span>Grid layer z = 0</span></figcaption>
+<div class="tabs" id="maskButtons"><button value="6" aria-pressed="true">One in six</button><button value="7" aria-pressed="false">One in seven</button><button value="1" aria-pressed="false">Every site</button></div>
+<p class="maskFormula" id="maskFormula"></p>
+<canvas id="trap" role="img" aria-label="A finite patch of the sampling grid. Open circles are selected sites that fail to detect the wave. Filled circles are detections."></canvas>
+<div class="legend"><span><i class="mute"></i>Skipped</span><span><i class="ring"></i>Measured zero</span><span><i class="probe"></i>Detected</span></div>
+<p class="explain" id="trapCount" aria-live="polite"></p>
+<small>This 13 by 13 patch shows the mechanism. The proof covers the infinite grid. Those fractions apply to the full repeating patterns. The proportions in this crop can differ.</small>
+</figure>
+<p>With the sixth-site rule every selected point has x + y divisible by three. We have accidentally asked the one question whose answer is always zero. The seventh-site rule detects this wave at (2, −1, 0). The finite check goes further. Every single index-six sublattice misses <em>some</em> allowed wave, though the witness need not be the same one.</p>
+</section>
+
+<section id="noise"><div class="eyebrow">05 &nbsp; / &nbsp; Curvature on a thinner pattern</div>
+<h2>What if we keep only one in twelve?</h2>
+<p>Give each site the label <span class="math">x + 11y + 13z</span> modulo 36. We will measure curvature on three labels. One can always be moved to label 0 by shifting the whole arrangement. That leaves 595 choices.</p>
+<figure>
+<figcaption>Three labels out of 36 <span>Same cost for every choice</span></figcaption>
+<div class="tabs" id="phaseButtons"><button value="3-9" aria-pressed="true">Best inverse gain</button><button value="1-2" aria-pressed="false">Next to each other</button><button value="12-24" aria-pressed="false">Evenly spaced</button></div>
+<div class="fields"><label>Second label<select id="offset1"></select></label><label>Third label<select id="offset2"></select></label></div>
+<div class="noiseLayout">
+<canvas id="circle" role="img" aria-label="Three chosen labels around a circle of 36 positions."></canvas>
+<div><div class="signal" id="signalState"></div><dl class="noiseValues"><dt>Selected labels</dt><dd id="labels"></dd><dt>Worst inverse gain</dt><dd id="noiseGain"></dd><dt>Condition number</dt><dd id="condition"></dd></dl></div>
+</div>
+<p class="explain" id="phaseNote" aria-live="polite"></p>
+<small>The normalized inverse gain measures how much a worst-case error in the reduced curvature readings can grow when solving for the missing waves. The condition number is the ratio of largest to smallest singular value across those blocks. The full measurement process has other sources of error.</small>
+</figure>
+<p>Exactly 103 choices lose information completely. At labels 0, 1 and 2, exact data still work, but the condition number is about 97.89. At labels 0, 3 and 9 it is 3.81. Same number of measurements, a factor of about 26 in conditioning.</p>
+<details class="fold"><summary>The full small-pattern search</summary>
+<p>Within a fixed limit of one to four selected classes, the following are the largest possible counts of classes per repeat. Noncyclic patterns were included in the search as well.</p>
+<div class="scroller"><table><thead><tr><th>Selected</th><th>Site label before taking remainder</th><th>Keep</th><th>Fraction</th></tr></thead><tbody>
+<tr><td>1 of 7</td><td>x + 2y + 3z</td><td>0</td><td>1/7</td></tr>
+<tr><td>2 of 20</td><td>2x + 5y + 8z</td><td>0, 3</td><td>1/10</td></tr>
+<tr><td>3 of 36</td><td>x + 11y + 13z</td><td>0, 3, 9</td><td>1/12</td></tr>
+<tr><td>4 of 48</td><td>x + 12y + 17z</td><td>0, 4, 8, 27</td><td>1/12</td></tr>
+</tbody></table></div>
+<p>For example, the last rule takes the remainder modulo 48. A fourth selected class offers no density improvement over the best three-class design. The <a href="Seven-sites.pdf#page=14">finite proof</a> checks smaller candidate fractions using integer coordinates and rational inequalities.</p></details>
+<h3>What happens with much larger repeats?</h3>
+<p>Let the pattern become arbitrarily complicated. The limiting Hessian fraction in this model is <b>5.27376%</b>. No periodic design can go lower. At the same time the gradient fraction can approach <b>46.80912%</b>, with height still measured everywhere. Approaching those two limits forces increasing worst-case sensitivity to noise.</p>
+<p>This is where primes play a different role. Their Fourier tables let observations at irregularly scattered labels cooperate. The proof uses a repeated-root version of a classical argument about roots of unity. The <a href="https://github.com/mmokshadevi/seven-sites/blob/main/STABILITY.md">stability argument</a> shows why a fixed limit on noise amplification requires some extra measurements, even with irregular sampling.</p>
+</section>
+
+<section id="paths"><div class="eyebrow">06 &nbsp; / &nbsp; When measurements follow a path</div>
+<h2>What a trail can tell us</h2>
+<p>Now drop the regular grid and the frequency limit. Suppose we know the energy and every force continuously along a smooth path. Watching how the force changes tells us what the Hessian does in the direction we traveled. It can leave the bends to either side entirely undetermined.</p>
+<p>For a concrete example take ten labeled atoms in a noncollinear arrangement. There are 30 coordinates. Freedom to translate or rotate the arrangement establishes six directions once the forces are known. One path adds one more. That leaves a symmetric 23 by 23 block, with <b>276 independent entries</b> that smoothness and those observations alone cannot fix.</p>
+<figure>
+<figcaption>What can still change? <span>Independent entries of a symmetric Hessian</span></figcaption>
+<div class="row"><label for="atoms">Number of atoms</label><output id="atomRead">10</output></div><input type="range" min="3" max="60" step="1" value="10" id="atoms">
+<div class="row"><label for="tracks">Independent path directions</label><output id="trackRead">1</output></div><input type="range" min="0" max="24" step="1" value="1" id="tracks">
+<div class="geom"><canvas id="matrix" role="img" aria-label="The upper triangle of a symmetric matrix. Unconstrained entries occupy its bottom-right corner."></canvas>
+<div><div class="eyebrow">Still free to vary</div><div class="large" id="unknown">276</div><p id="dimText" aria-live="polite"></p>
+<div class="keys"><div><i class="greysq"></i>Fixed by rigid motions</div><div><i class="tealsq"></i>Fixed by paths</div><div><i class="redsquare"></i>Undetermined</div></div></div></div>
+<small>Only the upper triangle is counted. Assumptions include exact force data along each local path, independent velocities after removing the rigid directions, and no extra physical laws. This is a count of local mathematical freedom.</small>
+</figure>
+<h3>Two paths with the same tangent</h3>
+<p>Here is the wrinkle. Draw one line along <span class="math">y = 0</span> and another along <span class="math">y = x²</span>. They agree on which way to go at the origin. Yet at any nearby x, they give two measurements of the vertical slope, separated by a tiny gap. Subtract the measurements and divide by the gap. With perfect data, the result tends to the missing vertical curvature.</p>
+<p>With noisy readings, going too close makes the gap so small that division amplifies the noise. Going too far measures curvature in a different place. How close can we get?</p>
+<figure>
+<figcaption>How much accuracy does a better sensor buy? <span>One-dimensional tracks in a plane</span></figcaption>
+<div class="tabs" id="power"><button value="1" aria-pressed="false">Crossing · x</button><button value="2" aria-pressed="true">Tangent · x²</button><button value="4" aria-pressed="false">Flatter · x⁴</button><button value="flat" aria-pressed="false">Infinitely flat</button></div>
+<canvas id="contact" role="img" aria-label="A straight line and a second path. The vertical line marks the distance at which noise and changing curvature balance."></canvas>
+<div class="legend"><span><i class="path1"></i>y = 0</span><span><i class="path2"></i>Other path</span><span><i class="probe"></i>Balance point</span></div>
+<div class="row"><label for="error">Bound on force error</label><output id="errorRead">10⁻³</output></div>
+<input type="range" min="1" max="9" value="3" step="1" id="error">
+<div class="rangeEnds"><span>Less accurate</span><span>More accurate</span></div>
+<div class="scales"><div>Current error scale<output id="scaleNow"></output></div><div>After 1,000× better readings<output id="scaleThen"></output></div></div>
+<p class="explain" id="scaleGain" aria-live="polite"></p>
+<small>Dimensionless illustration with curvature changing by at most one unit per unit of distance. Values show the mathematical error scale, up to multiplicative constants. They are not forecasts for a particular molecule. The “infinitely flat” path is exp(−1/x²), extended by zero at x = 0.</small>
+</figure>
+<p>This is a limit on <em>any</em> estimator under the stated assumptions. One can construct two surfaces with identical energies on both paths and indistinguishable noisy force readings, yet different curvature at the origin. Knowing the exact heights everywhere on the two paths still leaves this problem.</p>
+<p>A sparse Hessian observation can therefore be most valuable exactly where two tracks linger close together. Pages 24 to 27 of the paper derive the uncertainty with and without that extra reading.</p>
+<h3>What if we add a third path?</h3>
+<p>Put a third path between the other two. Now, wherever the three paths are distinct, compare the two slopes calculated from neighboring heights. Their difference, divided by half the total separation, gives the vertical curvature somewhere between the outer paths. If distinct triples come arbitrarily close to the origin and heights are exact, the limiting answer is unique. Page 28 shows how height noise changes that conclusion.</p>
+</section>
+<section id="proof"><div class="eyebrow">07 &nbsp; / &nbsp; Scope and evidence</div>
+<h2>A result with a boundary</h2>
+<p>The grid and the paths ask different questions. On a regular grid, the frequency limit links distant measurements. On paths, the amount you can infer depends on where the paths go and how quickly they separate. Both results come from classical mathematical tools and new calculations for this particular setup.</p>
+<p>The real dataset has many coordinates per molecule, irregular samples, missing forces and no known sharp limit on its frequency content. The percentage of geometries with Hessians in the paper, about 3.82%, cannot be compared directly to the 5.27% above. The reported counts inspired the question. No dataset samples were used.</p>
+<p>In a separate numerical check, a cube 56 steps wide contained 477,865 Fourier modes. Keeping just the simple 22-reading pattern, a least-squares decoder recovered the coefficients to a relative error of 2.42 × 10<sup>−15</sup>. That is one synthetic calculation. The mathematical guarantee comes from the proofs.</p>
+<p>Lean checks uniqueness for arbitrary finite sums of waves below the cutoff for the simple 22 rule and the 25 rule. It also checks the stated linear lower bounds. Other claims, including placement, noise, stability and paths, use separate calculations or written arguments.</p>
+<div class="links"><a href="Seven-sites.pdf">Read the 30-page paper <span>PDF</span></a><a href="https://github.com/mmokshadevi/seven-sites">See the source and proofs <span>GitHub</span></a><a href="verify_seven.py" download>Check all 945 schedules <span>Python · standard library</span></a><a href="verify_curvature.py" download>Check the curvature schedules <span>Python · standard library</span></a><a href="reconstruct_curvature.py" download>Rebuild the synthetic fields <span>Python · NumPy</span></a></div>
+<p class="aside">This research was developed with Astra in Codex. The results are open to review and have no claim of publication priority. The <a href="https://github.com/mmokshadevi/seven-sites/blob/main/LITERATURE.md">literature review</a> separates the classical tools from the specific results proposed here.</p>
+<p class="sources">The starting points were the <a href="https://blog.deepprinciple.com/reactnexus-data/">RD11E announcement</a>, <a href="https://huggingface.co/datasets/DeepPrinciple/reactnexus-rd11e">dataset card</a>, <a href="https://arxiv.org/html/2610.38236v1">research paper</a> and <a href="https://arxiv.org/abs/math/0312398">Frenkel’s short proof</a>. See pages 29 and 30 for further references.</p>
+</section>
+</main><footer><span>Seven Sites &nbsp; / &nbsp; CC0 1.0</span><a href="#">Back to the beginning ↑</a></footer>
+</div>
+<script id="weights" type="application/json">{"slopes":{"123":[19.731876,9.035185,6.209272],"124":[10.564833,10.564833,10.564833],"125":[13.557455,17.671253,4.678113],"126":[37.922807,6.981769,3.267853],"134":[6.981769,3.267853,37.922807],"135":[6.209272,19.731876,9.035185],"136":[17.671253,4.678113,13.557455],"145":[9.035185,6.209272,19.731876],"146":[17.671253,4.678113,13.557455],"156":[37.922807,6.981769,3.267853],"234":[4.678113,13.557455,17.671253],"235":[3.267853,37.922807,6.981769],"236":[9.035185,6.209272,19.731876],"245":[3.267853,37.922807,6.981769],"246":[6.209272,19.731876,9.035185],"256":[13.557455,17.671253,4.678113],"345":[4.678113,13.557455,17.671253],"346":[6.981769,3.267853,37.922807],"356":[10.564833,10.564833,10.564833],"456":[19.731876,9.035185,6.209272]},"noise":{"1-2":[0.01718892,1.682564914],"1-3":[0.034517544,1.621034926],"1-4":[0.052402109,1.540964898],"1-5":[0.072023595,1.490799544],"1-6":[0.094573292,1.448808269],"1-7":[0.121364623,1.495503494],"1-8":[0.153179088,1.558727262],"1-9":[0.173864975,1.60602127],"1-10":[0.112169025,1.626155885],"1-11":[0.054725639,1.637472985],"1-12":null,"1-13":null,"1-14":[0.054725639,1.637472985],"1-15":[0.112169025,1.646945333],"1-16":[0.166536066,1.612196178],"1-17":[0.131312737,1.542969832],"1-18":[0.100349148,1.474289007],"1-19":[0.100349148,1.474289007],"1-20":[0.131312737,1.542969832],"1-21":[0.166536066,1.612196178],"1-22":[0.112169025,1.646945333],"1-23":[0.054725639,1.637472985],"1-24":null,"1-25":null,"1-26":[0.054725639,1.637472985],"1-27":[0.112169025,1.626155885],"1-28":[0.173864975,1.60602127],"1-29":[0.153179088,1.558727262],"1-30":[0.121364623,1.495503494],"1-31":[0.094573292,1.448808269],"1-32":[0.072023595,1.490799544],"1-33":[0.052402109,1.540964898],"1-34":[0.034517544,1.621034926],"1-35":[0.01718892,1.682564914],"2-3":[0.034517544,1.621034926],"2-4":[0.072180903,1.551052761],"2-5":[0.111452547,1.509216501],"2-6":[0.153818982,1.41752903],"2-7":[0.201340126,1.433791881],"2-8":[0.256171436,1.492731965],"2-9":[0.142124576,1.548109033],"2-10":[0.239146312,1.581195297],"2-11":[0.112169025,1.626155885],"2-12":null,"2-13":[0.054725639,1.637472985],"2-14":null,"2-15":[0.112169025,1.646945333],"2-16":[0.239146312,1.581195297],"2-17":[0.133059989,1.543545526],"2-18":[0.198150343,1.460493235],"2-19":[0.088224254,1.439693465],"2-20":[0.198150343,1.460493235],"2-21":[0.133059989,1.543545526],"2-22":[0.239146312,1.581195297],"2-23":[0.112169025,1.646945333],"2-24":null,"2-25":[0.054725639,1.637472985],"2-26":null,"2-27":[0.112169025,1.626155885],"2-28":[0.239146312,1.581195297],"2-29":[0.142124576,1.548109033],"2-30":[0.256171436,1.492731965],"2-31":[0.201340126,1.433791881],"2-32":[0.153818982,1.41752903],"2-33":[0.111452547,1.509216501],"2-34":[0.072180903,1.551052761],"2-35":[0.034517544,1.621034926],"3-4":[0.052402109,1.540964898],"3-5":[0.111452547,1.509216501],"3-6":[0.173864975,1.403485294],"3-7":[0.217631463,1.416635945],"3-8":[0.217631463,1.416635945],"3-9":[0.385574139,1.469350183],"3-10":[0.111452547,1.509216501],"3-11":[0.052402109,1.540964898],"3-12":null,"3-13":[0.034517544,1.621034926],"3-14":[0.034517544,1.621034926],"3-15":null,"3-16":[0.052402109,1.540964898],"3-17":[0.111452547,1.509216501],"3-18":[0.290649705,1.437761262],"3-19":[0.217631463,1.416635945],"3-20":[0.217631463,1.416635945],"3-21":[0.290649705,1.437761262],"3-22":[0.111452547,1.509216501],"3-23":[0.052402109,1.540964898],"3-24":null,"3-25":[0.034517544,1.621034926],"3-26":[0.034517544,1.621034926],"3-27":null,"3-28":[0.052402109,1.540964898],"3-29":[0.111452547,1.509216501],"3-30":[0.385574139,1.469350183],"3-31":[0.217631463,1.416635945],"3-32":[0.217631463,1.416635945],"3-33":[0.173864975,1.403485294],"3-34":[0.111452547,1.509216501],"3-35":[0.052402109,1.540964898],"4-5":[0.072023595,1.490799544],"4-6":[0.153818982,1.41752903],"4-7":[0.217631463,1.416635945],"4-8":[0.209587501,1.398596825],"4-9":[0.136297689,1.444910431],"4-10":[0.256171436,1.492731965],"4-11":[0.131312737,1.542969832],"4-12":null,"4-13":[0.173864975,1.60602127],"4-14":[0.239146312,1.581195297],"4-15":[0.166536066,1.612196178],"4-16":null,"4-17":[0.153179088,1.558727262],"4-18":[0.198150343,1.460493235],"4-19":[0.148542321,1.454652749],"4-20":[0.209587501,1.398596825],"4-21":[0.148542321,1.454652749],"4-22":[0.198150343,1.460493235],"4-23":[0.153179088,1.558727262],"4-24":null,"4-25":[0.166536066,1.612196178],"4-26":[0.239146312,1.581195297],"4-27":[0.173864975,1.60602127],"4-28":null,"4-29":[0.131312737,1.542969832],"4-30":[0.256171436,1.492731965],"4-31":[0.136297689,1.444910431],"4-32":[0.209587501,1.398596825],"4-33":[0.217631463,1.416635945],"4-34":[0.153818982,1.41752903],"4-35":[0.072023595,1.490799544],"5-6":[0.094573292,1.448808269],"5-7":[0.201340126,1.433791881],"5-8":[0.217631463,1.416635945],"5-9":[0.136297689,1.444910431],"5-10":[0.088224254,1.439693465],"5-11":[0.121364623,1.495503494],"5-12":null,"5-13":[0.131312737,1.542969832],"5-14":[0.142124576,1.548109033],"5-15":[0.133059989,1.543545526],"5-16":[0.153179088,1.558727262],"5-17":null,"5-18":[0.100349148,1.474289007],"5-19":[0.201340126,1.433791881],"5-20":[0.148542321,1.454652749],"5-21":[0.148542321,1.454652749],"5-22":[0.201340126,1.433791881],"5-23":[0.100349148,1.474289007],"5-24":null,"5-25":[0.153179088,1.558727262],"5-26":[0.133059989,1.543545526],"5-27":[0.142124576,1.548109033],"5-28":[0.131312737,1.542969832],"5-29":null,"5-30":[0.121364623,1.495503494],"5-31":[0.088224254,1.439693465],"5-32":[0.136297689,1.444910431],"5-33":[0.217631463,1.416635945],"5-34":[0.201340126,1.433791881],"5-35":[0.094573292,1.448808269],"6-7":[0.121364623,1.495503494],"6-8":[0.256171436,1.492731965],"6-9":[0.385574139,1.469350183],"6-10":[0.256171436,1.492731965],"6-11":[0.121364623,1.495503494],"6-12":null,"6-13":[0.094573292,1.448808269],"6-14":[0.153818982,1.41752903],"6-15":[0.240250983,1.382274793],"6-16":[0.153818982,1.41752903],"6-17":[0.094573292,1.448808269],"6-18":null,"6-19":[0.121364623,1.495503494],"6-20":[0.256171436,1.492731965],"6-21":[0.112169025,1.517299557],"6-22":[0.256171436,1.492731965],"6-23":[0.121364623,1.495503494],"6-24":null,"6-25":[0.094573292,1.448808269],"6-26":[0.153818982,1.41752903],"6-27":[0.240250983,1.382274793],"6-28":[0.153818982,1.41752903],"6-29":[0.094573292,1.448808269],"6-30":null,"6-31":[0.121364623,1.495503494],"6-32":[0.256171436,1.492731965],"6-33":[0.385574139,1.469350183],"6-34":[0.256171436,1.492731965],"6-35":[0.121364623,1.495503494],"7-8":[0.153179088,1.558727262],"7-9":[0.142124576,1.548109033],"7-10":[0.111452547,1.509216501],"7-11":[0.131312737,1.542969832],"7-12":null,"7-13":[0.094573292,1.448808269],"7-14":[0.088224254,1.439693465],"7-15":[0.148542321,1.454652749],"7-16":[0.136297689,1.444910431],"7-17":[0.201340126,1.433791881],"7-18":[0.100349148,1.474289007],"7-19":null,"7-20":[0.072023595,1.490799544],"7-21":[0.133059989,1.543545526],"7-22":[0.133059989,1.543545526],"7-23":[0.072023595,1.490799544],"7-24":null,"7-25":[0.100349148,1.474289007],"7-26":[0.201340126,1.433791881],"7-27":[0.136297689,1.444910431],"7-28":[0.148542321,1.454652749],"7-29":[0.088224254,1.439693465],"7-30":[0.094573292,1.448808269],"7-31":null,"7-32":[0.131312737,1.542969832],"7-33":[0.111452547,1.509216501],"7-34":[0.142124576,1.548109033],"7-35":[0.153179088,1.558727262],"8-9":[0.173864975,1.60602127],"8-10":[0.239146312,1.581195297],"8-11":[0.052402109,1.540964898],"8-12":null,"8-13":[0.131312737,1.542969832],"8-14":[0.153818982,1.41752903],"8-15":[0.148542321,1.454652749],"8-16":[0.209587501,1.398596825],"8-17":[0.136297689,1.444910431],"8-18":[0.198150343,1.460493235],"8-19":[0.072023595,1.490799544],"8-20":null,"8-21":[0.166536066,1.612196178],"8-22":[0.072180903,1.551052761],"8-23":[0.166536066,1.612196178],"8-24":null,"8-25":[0.072023595,1.490799544],"8-26":[0.198150343,1.460493235],"8-27":[0.136297689,1.444910431],"8-28":[0.209587501,1.398596825],"8-29":[0.148542321,1.454652749],"8-30":[0.153818982,1.41752903],"8-31":[0.131312737,1.542969832],"8-32":null,"8-33":[0.052402109,1.540964898],"8-34":[0.239146312,1.581195297],"8-35":[0.173864975,1.60602127],"9-10":[0.112169025,1.626155885],"9-11":[0.112169025,1.626155885],"9-12":null,"9-13":[0.173864975,1.60602127],"9-14":[0.142124576,1.548109033],"9-15":[0.240250983,1.382274793],"9-16":[0.136297689,1.444910431],"9-17":[0.136297689,1.444910431],"9-18":null,"9-19":[0.142124576,1.548109033],"9-20":[0.173864975,1.60602127],"9-21":null,"9-22":[0.112169025,1.626155885],"9-23":[0.112169025,1.626155885],"9-24":null,"9-25":[0.173864975,1.60602127],"9-26":[0.142124576,1.548109033],"9-27":null,"9-28":[0.136297689,1.444910431],"9-29":[0.136297689,1.444910431],"9-30":[0.240250983,1.382274793],"9-31":[0.142124576,1.548109033],"9-32":[0.173864975,1.60602127],"9-33":null,"9-34":[0.112169025,1.626155885],"9-35":[0.112169025,1.626155885],"10-11":[0.054725639,1.637472985],"10-12":null,"10-13":[0.034517544,1.621034926],"10-14":[0.239146312,1.581195297],"10-15":[0.133059989,1.543545526],"10-16":[0.153818982,1.41752903],"10-17":[0.201340126,1.433791881],"10-18":[0.198150343,1.460493235],"10-19":[0.142124576,1.548109033],"10-20":[0.072180903,1.551052761],"10-21":[0.112169025,1.646945333],"10-22":null,"10-23":[0.01718892,1.682564914],"10-24":null,"10-25":[0.112169025,1.646945333],"10-26":[0.072180903,1.551052761],"10-27":[0.142124576,1.548109033],"10-28":[0.198150343,1.460493235],"10-29":[0.201340126,1.433791881],"10-30":[0.153818982,1.41752903],"10-31":[0.133059989,1.543545526],"10-32":[0.239146312,1.581195297],"10-33":[0.034517544,1.621034926],"10-34":null,"10-35":[0.054725639,1.637472985],"11-12":null,"11-13":[0.054725639,1.637472985],"11-14":[0.034517544,1.621034926],"11-15":[0.166536066,1.612196178],"11-16":[0.153179088,1.558727262],"11-17":[0.094573292,1.448808269],"11-18":[0.100349148,1.474289007],"11-19":[0.072023595,1.490799544],"11-20":[0.173864975,1.60602127],"11-21":[0.112169025,1.646945333],"11-22":[0.01718892,1.682564914],"11-23":null,"11-24":null,"11-25":[0.01718892,1.682564914],"11-26":[0.112169025,1.646945333],"11-27":[0.173864975,1.60602127],"11-28":[0.072023595,1.490799544],"11-29":[0.100349148,1.474289007],"11-30":[0.094573292,1.448808269],"11-31":[0.153179088,1.558727262],"11-32":[0.166536066,1.612196178],"11-33":[0.034517544,1.621034926],"11-34":[0.054725639,1.637472985],"11-35":null,"12-13":null,"12-14":null,"12-15":null,"12-16":null,"12-17":null,"12-18":null,"12-19":null,"12-20":null,"12-21":null,"12-22":null,"12-23":null,"12-24":null,"12-25":null,"12-26":null,"12-27":null,"12-28":null,"12-29":null,"12-30":null,"12-31":null,"12-32":null,"12-33":null,"12-34":null,"12-35":null,"13-14":[0.054725639,1.637472985],"13-15":[0.112169025,1.646945333],"13-16":[0.052402109,1.540964898],"13-17":[0.153179088,1.558727262],"13-18":[0.100349148,1.474289007],"13-19":[0.121364623,1.495503494],"13-20":[0.072023595,1.490799544],"13-21":[0.166536066,1.612196178],"13-22":[0.112169025,1.626155885],"13-23":[0.01718892,1.682564914],"13-24":null,"13-25":null,"13-26":[0.01718892,1.682564914],"13-27":[0.112169025,1.626155885],"13-28":[0.166536066,1.612196178],"13-29":[0.072023595,1.490799544],"13-30":[0.121364623,1.495503494],"13-31":[0.100349148,1.474289007],"13-32":[0.153179088,1.558727262],"13-33":[0.052402109,1.540964898],"13-34":[0.112169025,1.646945333],"13-35":[0.054725639,1.637472985],"14-15":[0.112169025,1.646945333],"14-16":[0.239146312,1.581195297],"14-17":[0.111452547,1.509216501],"14-18":[0.198150343,1.460493235],"14-19":[0.201340126,1.433791881],"14-20":[0.256171436,1.492731965],"14-21":[0.133059989,1.543545526],"14-22":[0.072180903,1.551052761],"14-23":[0.112169025,1.626155885],"14-24":null,"14-25":[0.01718892,1.682564914],"14-26":null,"14-27":[0.112169025,1.626155885],"14-28":[0.072180903,1.551052761],"14-29":[0.133059989,1.543545526],"14-30":[0.256171436,1.492731965],"14-31":[0.201340126,1.433791881],"14-32":[0.198150343,1.460493235],"14-33":[0.111452547,1.509216501],"14-34":[0.239146312,1.581195297],"14-35":[0.112169025,1.646945333],"15-16":[0.166536066,1.612196178],"15-17":[0.133059989,1.543545526],"15-18":[0.290649705,1.437761262],"15-19":[0.148542321,1.454652749],"15-20":[0.148542321,1.454652749],"15-21":[0.112169025,1.517299557],"15-22":[0.133059989,1.543545526],"15-23":[0.166536066,1.612196178],"15-24":null,"15-25":[0.112169025,1.646945333],"15-26":[0.112169025,1.646945333],"15-27":null,"15-28":[0.166536066,1.612196178],"15-29":[0.133059989,1.543545526],"15-30":[0.112169025,1.517299557],"15-31":[0.148542321,1.454652749],"15-32":[0.148542321,1.454652749],"15-33":[0.290649705,1.437761262],"15-34":[0.133059989,1.543545526],"15-35":[0.166536066,1.612196178],"16-17":[0.131312737,1.542969832],"16-18":[0.198150343,1.460493235],"16-19":[0.217631463,1.416635945],"16-20":[0.209587501,1.398596825],"16-21":[0.148542321,1.454652749],"16-22":[0.256171436,1.492731965],"16-23":[0.072023595,1.490799544],"16-24":null,"16-25":[0.173864975,1.60602127],"16-26":[0.072180903,1.551052761],"16-27":[0.173864975,1.60602127],"16-28":null,"16-29":[0.072023595,1.490799544],"16-30":[0.256171436,1.492731965],"16-31":[0.148542321,1.454652749],"16-32":[0.209587501,1.398596825],"16-33":[0.217631463,1.416635945],"16-34":[0.198150343,1.460493235],"16-35":[0.131312737,1.542969832],"17-18":[0.100349148,1.474289007],"17-19":[0.088224254,1.439693465],"17-20":[0.217631463,1.416635945],"17-21":[0.148542321,1.454652749],"17-22":[0.201340126,1.433791881],"17-23":[0.121364623,1.495503494],"17-24":null,"17-25":[0.072023595,1.490799544],"17-26":[0.142124576,1.548109033],"17-27":[0.142124576,1.548109033],"17-28":[0.072023595,1.490799544],"17-29":null,"17-30":[0.121364623,1.495503494],"17-31":[0.201340126,1.433791881],"17-32":[0.148542321,1.454652749],"17-33":[0.217631463,1.416635945],"17-34":[0.088224254,1.439693465],"17-35":[0.100349148,1.474289007],"18-19":[0.100349148,1.474289007],"18-20":[0.198150343,1.460493235],"18-21":[0.290649705,1.437761262],"18-22":[0.198150343,1.460493235],"18-23":[0.100349148,1.474289007],"18-24":null,"18-25":[0.100349148,1.474289007],"18-26":[0.198150343,1.460493235],"18-27":null,"18-28":[0.198150343,1.460493235],"18-29":[0.100349148,1.474289007],"18-30":null,"18-31":[0.100349148,1.474289007],"18-32":[0.198150343,1.460493235],"18-33":[0.290649705,1.437761262],"18-34":[0.198150343,1.460493235],"18-35":[0.100349148,1.474289007],"19-20":[0.131312737,1.542969832],"19-21":[0.133059989,1.543545526],"19-22":[0.111452547,1.509216501],"19-23":[0.153179088,1.558727262],"19-24":null,"19-25":[0.094573292,1.448808269],"19-26":[0.201340126,1.433791881],"19-27":[0.136297689,1.444910431],"19-28":[0.136297689,1.444910431],"19-29":[0.201340126,1.433791881],"19-30":[0.094573292,1.448808269],"19-31":null,"19-32":[0.153179088,1.558727262],"19-33":[0.111452547,1.509216501],"19-34":[0.133059989,1.543545526],"19-35":[0.131312737,1.542969832],"20-21":[0.166536066,1.612196178],"20-22":[0.239146312,1.581195297],"20-23":[0.052402109,1.540964898],"20-24":null,"20-25":[0.153179088,1.558727262],"20-26":[0.153818982,1.41752903],"20-27":[0.136297689,1.444910431],"20-28":[0.209587501,1.398596825],"20-29":[0.136297689,1.444910431],"20-30":[0.153818982,1.41752903],"20-31":[0.153179088,1.558727262],"20-32":null,"20-33":[0.052402109,1.540964898],"20-34":[0.239146312,1.581195297],"20-35":[0.166536066,1.612196178],"21-22":[0.112169025,1.646945333],"21-23":[0.112169025,1.646945333],"21-24":null,"21-25":[0.166536066,1.612196178],"21-26":[0.133059989,1.543545526],"21-27":[0.240250983,1.382274793],"21-28":[0.148542321,1.454652749],"21-29":[0.148542321,1.454652749],"21-30":[0.240250983,1.382274793],"21-31":[0.133059989,1.543545526],"21-32":[0.166536066,1.612196178],"21-33":null,"21-34":[0.112169025,1.646945333],"21-35":[0.112169025,1.646945333],"22-23":[0.054725639,1.637472985],"22-24":null,"22-25":[0.034517544,1.621034926],"22-26":[0.239146312,1.581195297],"22-27":[0.142124576,1.548109033],"22-28":[0.153818982,1.41752903],"22-29":[0.088224254,1.439693465],"22-30":[0.153818982,1.41752903],"22-31":[0.142124576,1.548109033],"22-32":[0.239146312,1.581195297],"22-33":[0.034517544,1.621034926],"22-34":null,"22-35":[0.054725639,1.637472985],"23-24":null,"23-25":[0.054725639,1.637472985],"23-26":[0.034517544,1.621034926],"23-27":[0.173864975,1.60602127],"23-28":[0.131312737,1.542969832],"23-29":[0.094573292,1.448808269],"23-30":[0.094573292,1.448808269],"23-31":[0.131312737,1.542969832],"23-32":[0.173864975,1.60602127],"23-33":[0.034517544,1.621034926],"23-34":[0.054725639,1.637472985],"23-35":null,"24-25":null,"24-26":null,"24-27":null,"24-28":null,"24-29":null,"24-30":null,"24-31":null,"24-32":null,"24-33":null,"24-34":null,"24-35":null,"25-26":[0.054725639,1.637472985],"25-27":[0.112169025,1.626155885],"25-28":[0.052402109,1.540964898],"25-29":[0.131312737,1.542969832],"25-30":[0.121364623,1.495503494],"25-31":[0.121364623,1.495503494],"25-32":[0.131312737,1.542969832],"25-33":[0.052402109,1.540964898],"25-34":[0.112169025,1.626155885],"25-35":[0.054725639,1.637472985],"26-27":[0.112169025,1.626155885],"26-28":[0.239146312,1.581195297],"26-29":[0.111452547,1.509216501],"26-30":[0.256171436,1.492731965],"26-31":[0.088224254,1.439693465],"26-32":[0.256171436,1.492731965],"26-33":[0.111452547,1.509216501],"26-34":[0.239146312,1.581195297],"26-35":[0.112169025,1.626155885],"27-28":[0.173864975,1.60602127],"27-29":[0.142124576,1.548109033],"27-30":[0.385574139,1.469350183],"27-31":[0.136297689,1.444910431],"27-32":[0.136297689,1.444910431],"27-33":[0.385574139,1.469350183],"27-34":[0.142124576,1.548109033],"27-35":[0.173864975,1.60602127],"28-29":[0.153179088,1.558727262],"28-30":[0.256171436,1.492731965],"28-31":[0.217631463,1.416635945],"28-32":[0.209587501,1.398596825],"28-33":[0.217631463,1.416635945],"28-34":[0.256171436,1.492731965],"28-35":[0.153179088,1.558727262],"29-30":[0.121364623,1.495503494],"29-31":[0.201340126,1.433791881],"29-32":[0.217631463,1.416635945],"29-33":[0.217631463,1.416635945],"29-34":[0.201340126,1.433791881],"29-35":[0.121364623,1.495503494],"30-31":[0.094573292,1.448808269],"30-32":[0.153818982,1.41752903],"30-33":[0.173864975,1.403485294],"30-34":[0.153818982,1.41752903],"30-35":[0.094573292,1.448808269],"31-32":[0.072023595,1.490799544],"31-33":[0.111452547,1.509216501],"31-34":[0.111452547,1.509216501],"31-35":[0.072023595,1.490799544],"32-33":[0.052402109,1.540964898],"32-34":[0.072180903,1.551052761],"32-35":[0.052402109,1.540964898],"33-34":[0.034517544,1.621034926],"33-35":[0.034517544,1.621034926],"34-35":[0.01718892,1.682564914]}}</script>
+<script>"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const put=(id,t)=>{$(id).textContent=t};
+const stats=JSON.parse($('weights').textContent);
+const pi=Math.PI;
+const mod=(a,n)=>((a%n)+n)%n;
+const fmt=(x,n=3)=>Math.abs(x)<.5*10**-n?'0':x.toFixed(n).replace('-','−');
+const palette=()=>Object.fromEntries(['paper','panel','ink','muted','teal','red','hair','wash','warm','lav'].map(k=>[k,getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim()]));
+function prep(id){
+ const canvas=$(id),r=canvas.getBoundingClientRect(),D=Math.min(2.5,window.devicePixelRatio||1);
+ canvas.width=Math.ceil(r.width*D);canvas.height=Math.ceil(r.height*D);
+ const c=canvas.getContext('2d');c.scale(D,D);c.lineJoin='round';c.lineCap='round';
+ return {c,w:r.width,h:r.height,p:palette()}
+}
+function poly(c,points,line,thick=1,fill=null){
+ c.beginPath();points.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ if(line){c.lineWidth=thick;c.strokeStyle=line;c.stroke()}
+}
+function dot(c,x,y,rad,fill,line=null,thick=1){
+ c.beginPath();c.arc(x,y,rad,0,2*pi);c.fillStyle=fill;c.fill();
+ if(line){c.strokeStyle=line;c.lineWidth=thick;c.stroke()}
+}
+function label(c,x,y,s,col,size=12,weight=500,align='center'){
+ c.textAlign=align;c.textBaseline='middle';c.font=weight+' '+size+'px "Segoe UI",system-ui,sans-serif';c.fillStyle=col;c.fillText(s,x,y)
+}
+function mix(a,b,r){
+ const v=s=>[1,3,5].map(i=>parseInt(s.substring(i,i+2),16)), x=v(a),y=v(b);
+ return 'rgb('+x.map((a,i)=>Math.round(a+(y[i]-a)*Math.min(1,Math.max(0,r)))).join(',')+')'
+}
+function selectTab(group,v){document.querySelectorAll('#'+group+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===String(v))))}
+function tabs(group,fn){document.querySelectorAll('#'+group+' button').forEach(b=>b.onclick=()=>{selectTab(group,b.value);fn(b.value)})}
+function option(parent,k,s){const node=document.createElement('option');node.value=k;node.textContent=s;$(parent).append(node)}
+
+/* The exact placement criterion is proved in SEVEN.md. */
+const omit=['omit0','omit1','omit2'];
+for(let a=0;a<5;a++)for(let b=a+1;b<6;b++)for(let c=b+1;c<7;c++){
+ const lab=[a,b,c];option('trio',lab.join(''),lab.join(', '));
+}
+function representative(A,L){
+ const keys=[];
+ for(const a of A)for(const d of [1,-1]){
+   const f=l=>l.map(x=>mod((x-a)*d,7)).sort().join('');
+   keys.push(f(A)+f(L));
+ }
+ return keys.sort()[0];
+}
+function changeGroup(a,l){
+ $('trio').value=a;
+ omit.forEach((id,j)=>{
+   const previous=$(id).value;
+   $(id).replaceChildren();
+   for(const k of a)option(id,k,k);
+   const v=l?l[j]:previous;
+   $(id).value=v && a.includes(v)?v:a[0];
+ });
+ diagnose();
+}
+function diagnose(){
+ const A=[...$('trio').value].map(Number),L=omit.map(id=>Number($(id).value));
+ const mid=A.find(j=>mod(3*j-A[0]-A[1]-A[2],7)===0);
+ const fail=mid!==undefined && L.includes(mid);
+ const key=representative(A,L);
+ const om=['xy','xz','yz'].filter((_,j)=>L[j]===mid);
+ selectTab('preset22',A.join('')+L.join(''));
+ const body=$('scheduleBody');
+ body.replaceChildren();
+ let cost=0;
+ ['Height','Slope','xy','xz','yz'].forEach((tag,j)=>{
+   const row=document.createElement('tr'),head=document.createElement('th');
+   head.scope='row';head.textContent=tag;row.append(head);
+   for(let q=0;q<7;q++){
+     const n=j===0?1:!A.includes(q)?0:j===1?3:q===L[j-2]?0:1;
+     const c=document.createElement('td');
+     c.textContent=n||'·'; c.className=n?(j<2?'record':'mixed'):'';
+     c.setAttribute('aria-label',n?n+' reading'+(n>1?'s':''):'None');
+     row.append(c);cost+=n;
+   }
+   body.append(row);
+ });
+ $('schedule').querySelectorAll('thead th').forEach((th,i)=>{
+   th.classList.toggle('middle',i-1===mid);
+ });
+ $('outcome').classList.toggle('bad',fail);
+ put('recover',fail?'A field can hide':'Unique recovery');
+ put('spent',cost+' readings');
+ const steps=mid===undefined?0:Math.min(...A.filter(j=>j!==mid).map(j=>mod(j-mid,7)));
+ put('progression',mid===undefined?'There is no middle label. All 27 choices of omissions work for these slopes.':
+   'From label '+mid+', move '+steps+' step'+(steps===1?'':'s')+' each way to reach the other two. '+
+   (fail?'The middle is missing '+om.join(' and ')+'. Move '+(om.length===1?'that omission':'those omissions')+' to an endpoint.':
+   'All three mixed entries are present at the middle.'));
+ const msg={'014000':'The simple schedule has a worst inverse gain between 35.479 and 35.481.',
+ '014001':'This schedule has the lowest worst inverse gain in the family, between 35.474 and 35.476.',
+ '012002':'This schedule works exactly, but the worst inverse gain exceeds 6,700.'};
+ put('amplify',fail?'Even perfect readings cannot separate every allowed field.':
+   (msg[key]||'Among the recoverable schedules, this class has a worst inverse gain above 53.'));
+}
+tabs('preset22',v=>changeGroup(v.slice(0,3),v.slice(3)));
+$('trio').onchange=()=>changeGroup($('trio').value);
+omit.forEach(id=>$(id).onchange=diagnose);
+changeGroup('014','000');
+
+let sign=1;
+function surface(){
+ const {c,w,h,p}=prep('surface');const t=Number($('where').value);
+ const size=Math.min(.435*w,.9*h),skew=Math.min(size*.37,.255*h);
+ const y0=h*(sign>0?.615:sign<0?.345:.49),height=h*.486;
+ const map=(x,y,q)=>[w/2+(x-y)*size,y0+(x+y-1)*skew-height*q];
+ const value=(x,y)=>sign*Math.sin(pi*x)**2*Math.sin(pi*y);
+ const pt=(x,y)=>map(x,y,value(x,y));
+ for(let k=0;k<=10;k++){
+   let f=k/10;
+   poly(c,[map(f,0,0),map(f,1,0)],p.hair,.7);
+   poly(c,[map(0,f,0),map(1,f,0)],p.hair,.7)
+ }
+ const n=42;
+ for(let depth=0;depth<2*n-1;depth++)for(let i=0;i<n;i++){
+   const j=depth-i;if(j<0||j>=n)continue;
+   const a=i/n,b=j/n,x=(i+.5)/n,y=(j+.5)/n,f=1/n;
+   const shade=.5+.4*Math.sin(2*pi*x)*Math.sin(pi*y)-.24*Math.sin(pi*x)**2*Math.cos(pi*y);
+   const v=Math.abs(value(x,y)),end=sign>=0?p.teal:p.red;
+   const col=sign===0?p.wash:mix(sign>0?p.wash:p.warm,end,.05+.53*v+.24*shade);
+   const q=[pt(a,b),pt(a+f,b),pt(a+f,b+f),pt(a,b+f)];
+   poly(c,q,col,.76,col);
+   if(i%3===0)poly(c,[q[0],q[3]],mix(p.wash,end,.46),.67);
+   if(j%3===0)poly(c,[q[0],q[1]],mix(p.wash,end,.46),.67);
+ }
+ poly(c,[pt(0,0),pt(1,0),pt(1,1),pt(0,1),pt(0,0)],sign<0?p.red:p.teal,1.3);
+ const a=[...Array(81)].map((_,i)=>pt(i/80,i/80));
+ c.setLineDash([3,5]);poly(c,a,p.ink,1.45);c.setLineDash([]);
+ for(const [x,y] of [[0,0],[0,1],[1,0],[1,1]]){
+    const q=pt(x,y);dot(c,...q,4.6,p.panel,p.teal,2.1)
+ }
+ const v=sign*Math.sin(pi*t)**3, q=pt(t,t),s=Math.sin(pi*t),z=Math.cos(pi*t);
+ dot(c,...q,6.8,p.red,p.panel,2.3);
+ const right=w*.5-Math.min(11.9*4,55)>45;
+ const tx=w/2+(right?20:14),ty=Math.max(15,Math.min(h-15,q[1]-16));
+ const tx2=Math.min(108,w/2-14);
+ c.fillStyle=p.panel;c.globalAlpha=.94;c.fillRect(tx-6,ty-13,tx2-5,26);c.globalAlpha=1;
+ label(c,tx,ty,'E = '+fmt(v,2),p.red,12,700,'left');
+ const anchor=pt(1,1);label(c,anchor[0],anchor[1]+18,'(1, 1, 1)',p.muted,11);
+ if(sign<=0)label(c,w/2,pt(0,0)[1]-16,'(0, 0, 0)',p.muted,11);
+ put('whereAt','t = '+t.toFixed(2));put('height',fmt(v));
+ put('slope',fmt(Math.abs(sign)*Math.sqrt(3)*pi*s*s*Math.abs(z)));
+ put('curve',fmt(Math.abs(sign)*pi**2*Math.sqrt(3*s**6+6*s*s*z**4)));
+ put('waveNote',t===0||t===1?'At a grid vertex, the three fields all give the same zero readings.':sign===0?'The flat field stays at zero. Try either of the other fields at this same point.':t===.5?'At the center the height is '+(sign===1?'+1':'−1')+'. Every recorded vertex still gives exactly zero for all ten measurements.':'The probe is between the vertices. Only an off-grid reading could distinguish these three fields here.');
+}
+tabs('waveButtons',v=>{sign=Number(v);surface()});$('where').addEventListener('input',surface);
+for(let z=0;z<7;z++)option('layer',z,'z = '+z);
+for(const k of Object.keys(stats.slopes).sort())option('slopeChoice',k,'0, '+k.split('').join(', '));
+$('slopeChoice').value='124';
+let chosen=[0,0],buttons=[];
+function cellDetails(){
+ const [x,y]=chosen,z=Number($('layer').value),r=x+2*y+3*z,d=r%7;
+ const s= d===0?'height, all three slope components and all six curvature entries':$('slopeChoice').value.includes(String(d))?'height and all three slope components':'height alone';
+ put('cellInfo','At ('+x+', '+y+', '+z+'), the sum is '+x+' + 2 × '+y+' + 3 × '+z+' = '+r+'. Its remainder is '+d+', so keep '+s+'.');
+}
+function grid(){
+ const tint=$('slopeChoice').value,z=Number($('layer').value);
+ for(const {node,x,y} of buttons){
+  const n=mod(x+2*y+3*z,7),kind=n===0?'h':tint.includes(String(n))?'g':'e';
+  node.textContent=n;node.className=kind;node.setAttribute('aria-pressed',String(chosen[0]===x&&chosen[1]===y));
+  node.setAttribute('aria-label','x '+x+', y '+y+', z '+z+', residue '+n+', '+({g:'value and gradient',h:'value, gradient and Hessian',e:'value'}[kind]));
+ }
+ cellDetails();
+ const a=stats.slopes[tint],mx=Math.max(...a);
+ $('bars').innerHTML=a.map((r,j)=>'<div class="bar"><span>'+'xyz'[j]+'</span><div class="track"><div style="width:'+(100*r/40)+'%"></div></div><b>'+r.toFixed(2)+'</b></div>').join('');
+ put('slopeReport',(tint==='124'||tint==='356')?'The three axes have identical sensitivity. This choice and its reflection give the lowest worst-axis gain.':'The worst direction now has '+(mx/10.564833).toFixed(2)+' times the inverse gain of the balanced square pattern. The reading count is still 25.');
+}
+for(let y=6;y>=0;y--)for(let x=0;x<=6;x++){
+ const node=document.createElement('button');node.type='button';node.onclick=()=>{chosen=[x,y];grid()};$('cells').append(node);buttons.push({node,x,y});
+}
+$('layer').onchange=grid;$('slopeChoice').onchange=grid;
+let m=6;
+function plotTrap(){
+ const {c,w,h,p}=prep('trap');
+ const gap=(Math.min(w,h)-52)/12,rad=Math.min(7.5,gap*.265),pos=(x,y)=>[w/2+gap*x,h/2-gap*y];
+ for(let i=-6;i<=6;i++){
+  poly(c,[pos(-6,i),pos(6,i)],p.hair,i===0?1.5:.45);
+  poly(c,[pos(i,-6),pos(i,6)],p.hair,i===0?1.5:.45)
+ }
+ for(let i=-6;i<=6;i+=2){
+    label(c,pos(i,0)[0],h-7,i,p.muted,11);
+    label(c,8,pos(0,i)[1],i,p.muted,11)
+ }
+ let n=0,r=0;
+ for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++){
+   let q=pos(x,y), take=m===6?mod(x+y,6)===0:m===7?mod(x+2*y,7)===0:true;
+   if(!take){dot(c,...q,Math.max(1.7,rad*.33),p.hair);continue}
+   let detect=mod(x+y,3)!==0;n++;if(detect)r++;
+   dot(c,...q,rad,detect?p.red:p.panel,detect?p.red:p.teal,1.7);
+ }
+ const marked=pos(2,-1);
+ c.strokeStyle=p.ink;c.lineWidth=1.2;c.strokeRect(marked[0]-rad-4,marked[1]-rad-4,2*rad+8,2*rad+8);
+ put('maskFormula',m===6?'x + y + 3z ≡ 0  (mod 6)':m===7?'x + 2y + 3z ≡ 0  (mod 7)':'No restriction on sites');
+ put('trapCount',r+' detections in '+n+' measurements here. '+(m===6?'The wave is completely invisible to this pattern. The marked square at (2, −1, 0) is skipped.':'The marked square at (2, −1, 0) registers a nonzero xz derivative. One reading there separates this wave from a flat field.'));
+}
+tabs('maskButtons',v=>{m=Number(v);plotTrap()});
+for(let i=1;i<36;i++){option('offset1',i,i);option('offset2',i,i)}
+function plotRing(){
+ const {c,w,h,p}=prep('circle'),O=[Number($('offset1').value),Number($('offset2').value)].sort((a,b)=>a-b),key=O.join('-');
+ const rad=Math.min(w,h)*.395;const point=(i,r=1)=>[w*.5+Math.sin(2*pi*i/36)*rad*r,h*.5-Math.cos(2*pi*i/36)*rad*r];
+ const labels=[0,...O];
+ c.strokeStyle=p.hair;c.lineWidth=1.2;c.beginPath();c.arc(w/2,h/2,rad,0,2*pi);c.stroke();
+ for(let i=0;i<36;i++){
+   const is=labels.includes(i),pt=point(i);
+   dot(c,...pt,is?7:2.9,is?p.teal:p.hair);
+   if(is||i%3===0&&labels.every(k=>Math.min(Math.abs(k-i),36-Math.abs(k-i))>1)){
+     const lp=point(i,1+19/rad);
+     label(c,lp[0],lp[1],String(i),is?p.teal:p.muted,11.8,is?700:400);
+   }
+ }
+ label(c,w/2,h/2-10,'1 in 12',p.ink,25,650);label(c,w/2,h/2+18,'Hessian sites',p.muted,13,450);
+ const v=stats.noise[key];
+ put('labels',labels.join(', '));selectTab('phaseButtons',key);
+ for(const [id,k] of [['offset1',1],['offset2',0]])for(const t of $(id).options)t.disabled=Number(t.value)===Number($(k?'offset2':'offset1').value);
+ $('signalState').classList.toggle('bad',!v);
+ put('signalState',v?'Exact in the model':'Information lost');
+ put('noiseGain',v?(1/v[0]).toFixed(2)+'×':'Unbounded');put('condition',v?(v[1]/v[0]).toFixed(2):'Singular');
+ if(!v){put('phaseNote','Two different allowed landscapes can produce exactly these same samples. More numerical precision cannot restore the missing information.');return}
+ let rate=stats.noise['3-9'][0]/v[0];
+ put('phaseNote',Math.abs(rate-1)<.00001?'This choice minimizes the worst inverse gain among the 595 triples. A shift or a reflection can give equivalent labels.':'For errors in the most sensitive direction, the inverse gain is '+rate.toFixed(2)+' times the best attainable value at this period.');
+}
+function go(k){const [x,y]=k.split('-');$('offset1').value=x;$('offset2').value=y;plotRing()}
+tabs('phaseButtons',go);
+$('offset1').onchange=plotRing;$('offset2').onchange=plotRing;
+grid();go('3-9');surface();plotTrap();
+let power='2';
+function geometry(){
+ const n=Number($('atoms').value),d=3*n;$('tracks').max=d-6;
+ const k=Number($('tracks').value),r=d-6-k;
+ const {c,w,h,p}=prep('matrix'),side=Math.min(w,h)-10,u=side/d;
+ for(let i=0;i<d;i++)for(let j=i;j<d;j++){
+   c.fillStyle=i<6?p.hair:i<6+k?p.teal:p.red;
+   const gap=u>4?1:0;c.fillRect(4+j*u,4+i*u,u-gap,u-gap);
+ }
+ put('atomRead',String(n));put('trackRead',String(k));put('unknown',String(r*(r+1)/2));
+ put('dimText',d+' coordinates minus 6 rigid directions and '+k+' independent path direction'+(k===1?'':'s')+' leave'+(r===0?' no free block.':' a '+r+' by '+r+' symmetric block.'));
+}
+function second(x){return power==='flat'?(x===0?0:Math.exp(-1/(x*x))):x**Number(power)}
+function balance(e){
+ let l=0,r=1;for(let i=0;i<64;i++){const m=(l+r)/2;if(m*second(m)<e)l=m;else r=m}return(l+r)/2;
+}
+function contact(){
+ const exp=Number($('error').value),a=balance(10**-exp),b=balance(10**(-exp-3));
+ const {c,w,h,p}=prep('contact'),cross=power==='1';
+ const sx=x=>.5*w+x*(w/2-22),sy=y=>(cross?.5:.84)*h-y*((cross?.5:.84)*h-20);
+ c.setLineDash([5,4]);poly(c,[[sx(-1),sy(0)],[sx(1),sy(0)]],p.muted,2.1);
+ c.setLineDash([]);poly(c,[[sx(0),16],[sx(0),h-10]],p.hair,1.2);
+ const path=[];for(let i=0;i<=300;i++){let x=i/150-1;path.push([sx(x),sy(second(x))])}
+ poly(c,path,p.teal,2.55);
+ const px=sx(a),py=sy(second(a));
+ c.setLineDash([3,5]);poly(c,[[px,16],[px,sy(0)]],p.red,1.15);c.setLineDash([]);
+ poly(c,[[px,py],[px,sy(0)]],p.red,2);
+ dot(c,px,sy(0),4,p.red,p.panel,1.4);dot(c,px,py,4.7,p.red,p.panel,1.6);
+ label(c,sx(-1),sy(0)+18,'−1',p.muted);label(c,sx(1),sy(0)+18,'1',p.muted);label(c,sx(0),sy(0)+18,'0',p.muted);
+ const right=px<w-100;label(c,px+(right?9:-9),18,'x = '+a.toPrecision(3),p.red,12,650,right?'left':'right');
+ put('errorRead','10⁻'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[exp]);put('scaleNow',a.toPrecision(3));put('scaleThen',b.toPrecision(3));
+ put('scaleGain','The curvature error scale improves by '+(a/b).toFixed(2)+'×. '+(power==='flat'?'These paths separate more slowly than any power of x near zero. The recovery improves only logarithmically.':power==='1'?'When the paths cross, the scale follows a square-root law.':power==='2'?'Touching quadratically gives a cube-root law.':'Fourth-order contact gives a fifth-root law.'));
+}
+$('atoms').oninput=geometry;$('tracks').oninput=geometry;$('error').oninput=contact;
+tabs('power',v=>{power=v;contact()});geometry();contact();
+
+let req=0;
+function redraw(){cancelAnimationFrame(req);req=requestAnimationFrame(()=>{surface();plotTrap();plotRing();geometry();contact()})}
+window.addEventListener('resize',redraw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+let openBefore=[];window.addEventListener('beforeprint',()=>{openBefore=Array.from(document.querySelectorAll('details:not([open])'));openBefore.forEach(d=>d.open=true);redraw()});window.addEventListener('afterprint',()=>{openBefore.forEach(d=>d.open=false);redraw()});
+})();
+</script></body></html>
